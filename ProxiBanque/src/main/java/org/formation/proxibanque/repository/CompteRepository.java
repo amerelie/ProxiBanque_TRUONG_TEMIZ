@@ -16,7 +16,6 @@ public interface CompteRepository extends JpaRepository<Compte, Long> {
 
     List<Compte> findByClientId(Long clientId);
 
-    /** Verrouille la ligne jusqu'à la fin de la transaction (SELECT ... FOR UPDATE). */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select c from Compte c where c.id = :id")
     Optional<Compte> findByIdForUpdate(@Param("id") Long id);

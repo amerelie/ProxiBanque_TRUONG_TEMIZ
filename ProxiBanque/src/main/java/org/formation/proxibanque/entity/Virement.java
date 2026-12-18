@@ -23,7 +23,7 @@ public class Virement {
 
     private String libelle;
 
-    /** Nullable : mis à null si le client du compte est supprimé (l'historique reste). */
+    /** Mis à null si le client du compte est supprimé (l'historique reste). */
     @ManyToOne
     @JoinColumn(name = "compte_debit_id")
     private Compte compteDebit;

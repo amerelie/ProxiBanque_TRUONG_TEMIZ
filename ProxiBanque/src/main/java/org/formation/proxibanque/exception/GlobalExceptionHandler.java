@@ -48,7 +48,7 @@ public class GlobalExceptionHandler {
         return erreur(HttpStatus.BAD_REQUEST, "Corps de requête JSON invalide");
     }
 
-    /** Paramètre d'URL du mauvais type (ex: ?type=XXX, /clients/abc) */
+    /** Paramètre d'URL du mauvais type */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<ErreurDTO> typeParametre(MethodArgumentTypeMismatchException e) {
         Class<?> type = e.getRequiredType();
